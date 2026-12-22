@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+
+/* Layout: filtros em coluna fixa à esquerda, resultados à direita.
+   Cor: neutros azulados; o acento é azul no claro e amarelo no escuro. */
+:root {
+  color-scheme: light;
+  --bg: #f2f4f9;
+  --surface: #ffffff;
+  --surface-2: #e9ecf5;
+  --line: #d9deeb;
+  --ink: #131a2c;
+  --ink-soft: #5a647b;
+  --accent: #2545d3;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3e8fd;
+  --cup: #8f5a00;
+  --cup-bg: #ffefc4;
+  --challenge: #075f93;
+  --challenge-bg: #dcf0fb;
+  --prerelease: #5f36c4;
+  --prerelease-bg: #ebe3ff;
+  --danger: #b3261e;
+  --danger-bg: #fde7e5;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b101b;
+  --surface: #131a29;
+  --surface-2: #1b2437;
+  --line: #29334b;
+  --ink: #eef1f8;
+  --ink-soft: #98a2ba;
+  --accent: #ffcb2e;
+  --accent-ink: #1c1500;
+  --accent-soft: #33290a;
+  --cup: #ffcf4a;
+  --cup-bg: #382c08;
+  --challenge: #7fcdf5;
+  --challenge-bg: #0d2c40;
+  --prerelease: #c3a8ff;
+  --prerelease-bg: #2a1f4d;
+  --danger: #ff9a92;
+  --danger-bg: #3d1614;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-cup: var(--cup);
+  --color-cup-bg: var(--cup-bg);
+  --color-challenge: var(--challenge);
+  --color-challenge-bg: var(--challenge-bg);
+  --color-prerelease: var(--prerelease);
+  --color-prerelease-bg: var(--prerelease-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  select,
+  input[type='range'] {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
