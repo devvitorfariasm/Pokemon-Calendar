@@ -1,6 +1,7 @@
 import { SlidersHorizontal } from 'lucide-react';
 import { useState } from 'react';
 import { useEventsBoard } from '@/features/events/controllers/useEventsBoard';
+import { useHomeLocation } from '@/features/events/controllers/useHomeLocation';
 import { usePersistentState } from '@/shared/hooks/usePersistentState';
 import { useSavedEvents } from '@/features/calendar/controllers/useSavedEvents';
 import { useTheme } from '@/shared/hooks/useTheme';
@@ -13,6 +14,7 @@ import { GHOST_BUTTON_CLASS } from '@/shared/ui/styles';
 
 export function App() {
   const board = useEventsBoard();
+  const home = useHomeLocation();
   const { saved, isSaved, toggleSaved, clearSaved } = useSavedEvents();
   const { theme, toggleTheme } = useTheme();
   const [view, setView] = usePersistentState<ViewId>('pokemon-agenda.view', 'list');
@@ -34,7 +36,7 @@ export function App() {
             {areFiltersOpen ? 'Esconder filtros' : 'Mostrar filtros'}
           </button>
           <div className={areFiltersOpen ? 'block' : 'hidden lg:block'}>
-            <FilterPanel board={board} />
+            <FilterPanel board={board} home={home} />
           </div>
         </aside>
 
@@ -49,9 +51,21 @@ export function App() {
             isPending={board.isPending && board.isSearchable}
           />
           {view === 'saved' ? (
-            <SavedEvents events={saved} isSaved={isSaved} onToggleSaved={toggleSaved} onClear={clearSaved} />
+            <SavedEvents
+              events={saved}
+              isSaved={isSaved}
+              onToggleSaved={toggleSaved}
+              onClear={clearSaved}
+              origin={home.coordinates}
+            />
           ) : (
-            <SearchResults board={board} layout={view} isSaved={isSaved} onToggleSaved={toggleSaved} />
+            <SearchResults
+              board={board}
+              layout={view}
+              isSaved={isSaved}
+              onToggleSaved={toggleSaved}
+              home={home.coordinates}
+            />
           )}
         </main>
       </div>

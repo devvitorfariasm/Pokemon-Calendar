@@ -1,6 +1,6 @@
 import { SearchX, SlidersHorizontal, TriangleAlert, WifiOff } from 'lucide-react';
 import type { EventsBoard } from '@/features/events/controllers/useEventsBoard';
-import type { PokemonEvent } from '@/features/events/models/event';
+import type { Coordinates, PokemonEvent } from '@/features/events/models/event';
 import { MAX_PAGES } from '@/features/events/services/eventsApi';
 import { StatusMessage } from '@/shared/ui/StatusMessage';
 import { PRIMARY_BUTTON_CLASS } from '@/shared/ui/styles';
@@ -12,11 +12,13 @@ interface SearchResultsProps {
   layout: 'list' | 'month';
   isSaved: (eventId: string) => boolean;
   onToggleSaved: (event: PokemonEvent) => void;
+  /** Casa de quem usa o app; quando existe, é a origem das distâncias. */
+  home?: Coordinates | null;
 }
 
-export function SearchResults({ board, layout, isSaved, onToggleSaved }: SearchResultsProps) {
+export function SearchResults({ board, layout, isSaved, onToggleSaved, home }: SearchResultsProps) {
   const { filters, events, status, fetchedCount } = board;
-  const origin = filters.locationMode === 'nearby' ? filters.center : null;
+  const origin = home ?? (filters.locationMode === 'nearby' ? filters.center : null);
 
   if (!board.isSearchable) {
     return (

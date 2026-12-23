@@ -1,4 +1,4 @@
-import { Bookmark, CalendarPlus, ExternalLink, MapPin, Store } from 'lucide-react';
+import { Bookmark, CalendarPlus, ExternalLink, MapPin, Route, Store } from 'lucide-react';
 import { countryName } from '@/features/events/models/countries';
 import { GAME_LABELS, KIND_LABELS, type Coordinates, type PokemonEvent } from '@/features/events/models/event';
 import { distanceInKm, formatDistance } from '@/shared/lib/geo';
@@ -11,7 +11,7 @@ interface EventCardProps {
   event: PokemonEvent;
   isSaved: boolean;
   onToggleSaved: (event: PokemonEvent) => void;
-  /** Ponto de referência para mostrar a distância, quando a busca é por proximidade. */
+  /** Ponto de referência da distância: a casa de quem usa o app ou o centro da busca por proximidade. */
   origin?: Coordinates | null;
 }
 
@@ -28,7 +28,6 @@ export function EventCard({ event, isSaved, onToggleSaved, origin }: EventCardPr
     <article className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-4 transition-shadow hover:shadow-md sm:flex-row sm:items-center">
       <div className="flex shrink-0 items-baseline gap-2 sm:w-20 sm:flex-col sm:items-start sm:gap-0">
         <span className="font-display text-2xl font-bold tabular-nums leading-none">{event.time}</span>
-        {distance && <span className="text-xs font-medium text-ink-soft">a {distance}</span>}
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -50,6 +49,14 @@ export function EventCard({ event, isSaved, onToggleSaved, origin }: EventCardPr
             {event.address && <span className="block text-xs">{event.address}</span>}
           </span>
         </p>
+        {distance && (
+          <p className="flex items-center gap-1.5 text-sm text-ink-soft" title="Distância em linha reta">
+            <Route aria-hidden className="size-4 shrink-0" />
+            <span>
+              Loja fica a <span className="font-semibold tabular-nums text-ink">{distance}</span> de distância
+            </span>
+          </p>
+        )}
       </div>
 
       <div className="flex shrink-0 items-center gap-2">

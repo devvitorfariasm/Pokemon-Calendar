@@ -1,5 +1,5 @@
 import { Bookmark, Download, Trash2 } from 'lucide-react';
-import type { PokemonEvent } from '@/features/events/models/event';
+import type { Coordinates, PokemonEvent } from '@/features/events/models/event';
 import { downloadIcs } from '@/features/calendar/services/calendar';
 import { StatusMessage } from '@/shared/ui/StatusMessage';
 import { GHOST_BUTTON_CLASS, PRIMARY_BUTTON_CLASS } from '@/shared/ui/styles';
@@ -10,9 +10,10 @@ interface SavedEventsProps {
   isSaved: (eventId: string) => boolean;
   onToggleSaved: (event: PokemonEvent) => void;
   onClear: () => void;
+  origin?: Coordinates | null;
 }
 
-export function SavedEvents({ events, isSaved, onToggleSaved, onClear }: SavedEventsProps) {
+export function SavedEvents({ events, isSaved, onToggleSaved, onClear, origin }: SavedEventsProps) {
   if (events.length === 0) {
     return (
       <StatusMessage icon={<Bookmark aria-hidden className="size-6" />} title="Nenhum evento salvo ainda">
@@ -36,7 +37,7 @@ export function SavedEvents({ events, isSaved, onToggleSaved, onClear }: SavedEv
           </button>
         </div>
       </div>
-      <EventList events={events} isSaved={isSaved} onToggleSaved={onToggleSaved} />
+      <EventList events={events} isSaved={isSaved} onToggleSaved={onToggleSaved} origin={origin} />
     </div>
   );
 }
